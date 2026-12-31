@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sona ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #27002d, #8c145d, #ff6b9d);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(255,100,180,0.3);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #ffd1e8;
+    font-size: 35px;
+    text-shadow: 0 0 15px #ff69b4;
+    margin-bottom: 15px;
+}
+
+.year {
+    color: #ffe28a;
+    font-size: 65px;
+    font-weight: bold;
+    text-shadow: 0 0 25px gold;
+    margin: 15px 0;
+}
+
+.main-heart {
+    font-size: 65px;
+    animation: heartbeat 1.2s infinite;
+    margin: 20px;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 17px;
+    margin: 18px 0;
+}
+
+button {
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    background: #ff4f9a;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px;
+    box-shadow: 0 0 20px #ff4f9a;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ff1685;
+}
+
+.hidden {
+    display: none;
+}
+
+.letter {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid #ffb6d9;
+    animation: appear 1s ease;
+}
+
+.signature {
+    color: #ffe28a;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    animation: sparkle 1.2s ease-out forwards;
+    z-index: 5;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sparkle {
+    to {
+        transform: translateY(-70px) scale(1.8);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Hey Sona! 🥰</h1>
+
+    <p>I have a little surprise for you...</p>
+
+    <div class="year">2027</div>
+
+    <h2>Happy New Year ❤️</h2>
+
+    <div class="main-heart">💖</div>
+
+    <p>
+        New year, new dreams,
+        new memories...
+        <br>
+        But one person remains
+        special in my heart.
+    </p>
+
+    <h2>That's YOU, Sona! 🌹</h2>
+
+    <button onclick="openLetter()">
+        Open Your Surprise 💌
+    </button>
+
+    <div id="letter" class="letter hidden">
+
+        <h2>My Dear Sona ❤️</h2>
+
+        <p>
+            Happy New Year, Sona! 🎆
+            <br><br>
+
+            I wanted to give you something different
+            this New Year.
+            <br><br>
+
+            So I decided to create something
+            with my own hands.
+            <br><br>
+
+            I learned, wrote and put effort
+            into every line of this code.
+            <br><br>
+
+            Maybe this isn't an expensive gift,
+            but every little part of it
+            was made specially for you.
+            <br><br>
+
+            Your smile is worth my effort.
+            <br><br>
+
+            I hope 2027 brings you happiness,
+            beautiful moments and endless smiles.
+            <br><br>
+
+            Never forget how special you are. 🥰
+        </p>
+
+        <h2>One Last Surprise! 😉</h2>
+
+        <button onclick="showSignature()">
+            Who Made This? ❤️
+        </button>
+
+        <div id="signature" class="hidden">
+
+            <h2>Surprise! 🎉</h2>
+
+            <p>
+                Someone who wanted to make
+                you smile...
+            </p>
+
+            <div class="signature">
+                Made with love by Subrat ❤️
+            </div>
+
+            <div style="font-size:40px;margin-top:15px">
+                🥰 💋 🌹
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function openLetter() {
+    document.getElementById("letter").style.display = "block";
+    celebrate();
+}
+
+function showSignature() {
+    document.getElementById("signature").style.display = "block";
+    celebrate();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating";
+    heart.innerHTML = ["❤️","💖","💕","🌸","✨"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+function celebrate() {
+    for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+            const star = document.createElement("div");
+
+            star.className = "sparkle";
+            star.innerHTML = ["✨","💖","🎉","💕"][
+                Math.floor(Math.random() * 4)
+            ];
+
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = (40 + Math.random() * 50) + "vh";
+
+            document.body.appendChild(star);
+
+            setTimeout(() => star.remove(), 1300);
+        }, i * 60);
+    }
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
